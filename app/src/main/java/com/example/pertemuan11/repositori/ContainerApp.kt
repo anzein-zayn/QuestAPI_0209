@@ -31,19 +31,20 @@ private val json = Json {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseUrl = "http://127.0.0.1:1913/umyTI/"
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
 
-//    val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    val klien = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
+    private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
-        .baseUrl(baseUrl)
-        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
-//        .client(klien)
+        .baseUrl(BASE_URL)
+        .client(okHttpClient)
+        .addConverterFactory(
+            json.asConverterFactory("application/json".toMediaType())
+        )
         .build()
 
     private val retrofitService: ServiceApiSiswa by lazy {
