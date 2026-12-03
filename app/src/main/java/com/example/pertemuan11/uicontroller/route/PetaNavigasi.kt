@@ -34,11 +34,34 @@ fun HostNavigasi(
         composable(DestinasiHome.route) {
             HomeScreen(
                 navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = { idSiswa ->
+                    navController.navigate("${DestinasiDetail.route}/$idSiswa")
+                }
             )
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
-                navigateBack = { navController.navigate(DestinasiHome.route) }
+                navigateBack = { navController.popBackStack(DestinasiHome.route, false) }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) { type = NavType.IntType })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = { idSiswa ->
+                    navController.navigate("${DestinasiEdit.route}/$idSiswa")
+                },
+                navigateBack = { navController.popBackStack(DestinasiHome.route, false) }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) { type = NavType.IntType })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.popBackStack(DestinasiHome.route, false) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
